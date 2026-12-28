@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAG with Receipts</title>
+<style>body{font:16px system-ui;max-width:720px;margin:2rem auto;padding:0 1rem}
+input{width:100%;box-sizing:border-box}input,select,button{font:inherit;padding:.5rem;margin:.25rem 0}
+.bad{background:#fdd;color:#600}.ok{background:#dfd;color:#040}</style>
+<h1>RAG with Receipts</h1>
+<input id="q" placeholder="Ask a question about the Wikipedia passages">
+<select id="m"><option>hybrid</option><option>keyword</option><option>dense</option></select>
+<button id="go">Ask</button><p id="a"></p><h3>Sources</h3><ol id="s"></ol>
+<script>
+go.onclick = async () => {
+  a.textContent = "Thinking…"; s.replaceChildren(); go.disabled = true;
+  try {
+    const r = await fetch("/api/ask", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question: q.value, method: m.value})});
+    if (!r.ok) throw new Error("Request failed (" + r.status + ")");
+    const d = await r.json();
+    a.replaceChildren(...d.sentences.map(x => {
+      const e = document.createElement("span");
+      if (x.score !== null) e.className = x.score > 0.5 ? "bad" : "ok";
+      e.textContent = x.text + (x.score === null ? " (not checked) " : ` (${Math.round(x.score * 100)}%) `);
+      return e;
+    }));
+    s.replaceChildren(...d.sources.map(t => Object.assign(document.createElement("li"), {textContent: t})));
+  } catch (err) { a.textContent = err.message; }
+  go.disabled = false;
+};
+</script>
