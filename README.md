@@ -40,9 +40,9 @@ Run `python -m rag.evaluate`.
 
 | Method | Recall@1 | Recall@3 | MRR |
 |---|---|---|---|
-| keyword | TBD | TBD | TBD |
-| dense | TBD | TBD | TBD |
-| hybrid | TBD | TBD | TBD |
+| keyword | 0.806 | 0.906 | 0.861 |
+| dense |  0.684 | 0.844 | 0.775 |
+| hybrid | 0.770 | 0.908 | 0.846 |
 
 ### Detector
 0.895 sentence-level AUROC on 300 RAGTruth QA test answers. This was measured with the standalone detector, not on answers from this app.
